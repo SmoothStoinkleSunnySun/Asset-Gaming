@@ -1,0 +1,19 @@
+version = 1
+revision = 5
+requires-python = ">=3.13"
+
+[[package]]
+name = "assetgaming-common"
+version = "0.1.0"
+source = { editable = "../AssetGaming_Common" }
+
+[[package]]
+name = "assetgaming-maya"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "assetgaming-common" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "assetgaming-common", editable = "../AssetGaming_Common" }]

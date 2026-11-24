@@ -1,0 +1,12 @@
+[project]
+name = "assetgaming-blender"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "bpy==5.2.0",
+    "assetgaming-common",
+    "fake-bpy-module>=5.2",
+]
+
+[tool.uv.sources]
+assetgaming-common = { path = "../AssetGaming_Common", editable = true }

@@ -1,0 +1,8 @@
+[project]
+name = "assetgaming-maya"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["assetGaming_common"]
+
+[tool.uv.sources]
+assetGaming_common = { path="../AssetGaming_Common/", editable=true }
