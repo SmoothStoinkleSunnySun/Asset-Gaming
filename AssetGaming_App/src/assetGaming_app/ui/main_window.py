@@ -7,7 +7,6 @@ from PySide6.QtCore import QSize, QPoint, QTimer
 from PySide6.QtGui import QPixmap, QAction, QIcon
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSpacerItem, QComboBox, QTreeWidget, QTreeWidgetItem, \
     QAbstractItemView, QPushButton, QApplication
-from assetGaming_common.utils import clean_path
 
 import assetGaming_app.version
 from assetGaming_app.constants.tool import app_name, backgrounds_path, icons_path, app_icon_path
@@ -15,13 +14,13 @@ from assetGaming_app.data.exceptions import UnsetPath
 from assetGaming_app.data.settings import FlagGroups
 
 from assetGaming_app.lib import settings_io
-from assetGaming_app.lib.discover_assets import discover_assets
 from assetGaming_app.lib.settings_io import write_file
+from assetGaming_app.lib.discover_assets import discover_assets
 from assetGaming_app.lib.destination_import_asset import import_to_destination
 from assetGaming_app.lib.folders_from_destination import folders_from_dest
 from assetGaming_app.lib.folders_from_source import folders_from_source
-from assetGaming_app.ui.asset_tree import AssetTree
 
+from assetGaming_app.ui.asset_tree import AssetTree
 from assetGaming_app.ui.debug_flags_settings_dialog import DebugFlagsSettingsWindow
 from assetGaming_app.ui.project_settings_dialog import ProjectSettingsWindow
 
