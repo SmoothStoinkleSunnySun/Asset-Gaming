@@ -17,7 +17,6 @@ class ASSETGAMING_MT_export(bpy.types.Operator):
             text=ASSETGAMING_MT_export.bl_label,
             icon="EXPORT"
         )
-        layout.separator()
 
 def register():
     bpy.types.OUTLINER_MT_collection.append(ASSETGAMING_MT_export.draw_menu)
