@@ -6,7 +6,7 @@ from ..assetGaming_blender import export_menu
 
 class Preferences(bpy.types.AddonPreferences):
     """Addon preferences."""
-    # The preferences are stored at "bl_ext.repositoryName.assetGaming_blender",
+    # The preferences are stored at "bl_ext.repositoryName.AssetGaming_Blender",
     # due to how this addon is structured to also include assetGaming_common.
     #
     # __package__ outputs "bl_ext.repositoryName.AssetGaming_Blender.assetGaming_blender"
