@@ -5,7 +5,7 @@ from PySide6.QtCore import QSize, QPoint
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QMessageBox
 
-from assetGaming_app.constants.tool import icons_path, backgrounds_path
+from assetGaming_app.constants.tool import backgrounds_path, app_icon_path
 
 
 class ProjectSettingsDeleteWindow(QMessageBox):
@@ -15,7 +15,7 @@ class ProjectSettingsDeleteWindow(QMessageBox):
         self.setWindowTitle("Double check to shoo mistakes")
         self.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
         self.setIcon(QMessageBox.Question)
-        self.setWindowIcon(QPixmap(Path(icons_path / "ag_icon_app.ico").as_posix()))
+        self.setWindowIcon(QPixmap(app_icon_path.as_posix()))
 
         # Background image
         self.background = QPixmap(Path(backgrounds_path / "ag_bg_projDelete.png").as_posix())

@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSpacer
 from assetGaming_common.utils import clean_path
 
 import assetGaming_app.version
-from assetGaming_app.constants.tool import app_name, backgrounds_path, icons_path
+from assetGaming_app.constants.tool import app_name, backgrounds_path, icons_path, app_icon_path
 from assetGaming_app.data.exceptions import UnsetPath
 from assetGaming_app.data.settings import FlagGroups
 
@@ -83,7 +83,7 @@ class MainWindow(QWidget):
 
         # Window
         self.setWindowTitle(app_name)
-        self.setWindowIcon(QPixmap(Path(icons_path / "ag_icon_app.ico").as_posix()))
+        self.setWindowIcon(QPixmap(app_icon_path.as_posix()))
         # Set window to center of screen on fresh settings file
         if settings_io.new_file:
             reset_window(self)

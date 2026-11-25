@@ -16,6 +16,7 @@ settings_file_name: str = r"assetGaming_settings.json"
 
 # Paths
 constants_path: Path = Path(app_path + "/constants/")
+app_icon_path: Path = Path(app_path + "/icon/ag_icon_app.ico")
 icons_path: Path = Path(app_path + "/ui/img/icon/")
 backgrounds_path: Path = Path(app_path + "/ui/img/bg/")
 

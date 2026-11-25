@@ -12,7 +12,7 @@ from assetGaming_app.lib import settings_io
 from assetGaming_app.utils.log_if_bool import log
 from assetGaming_app.ui.project_settings_delete_dialog import ProjectSettingsDeleteWindow
 from assetGaming_app.data.settings import ToolSettings, ProjectSettings, FlagGroups
-from assetGaming_app.constants.tool import icons_path, backgrounds_path
+from assetGaming_app.constants.tool import backgrounds_path, app_icon_path
 from assetGaming_app.utils.lerp import inv_lerp, lerp
 from assetGaming_app.utils.log_debug_flag import log_flag
 from assetGaming_app.lib.settings_io import write_file, settings
@@ -64,7 +64,7 @@ class ProjectSettingsWindow(QDialog):
 
         # Window
         # Title set in self.set_data()
-        self.setWindowIcon(QPixmap(Path(icons_path / "ag_icon_app.ico").as_posix()))
+        self.setWindowIcon(QPixmap(app_icon_path.as_posix()))
 
         # Root
         self.rootLayout = QVBoxLayout()
@@ -298,24 +298,24 @@ class ProjectSettingsWindow(QDialog):
 
     def click_delete_project(self):
         # "Are you sure you want to delete?" dialog appears first
-        project_index = settings.active_project
+        project_index = self.settings.active_project
 
         dlg = ProjectSettingsDeleteWindow()
-        dlg.setText("Are you sure you want to delete \"" + settings.projects[project_index].project_name + "\"?")
+        dlg.setText("Are you sure you want to delete \"" + self.settings.projects[project_index].project_name + "\"?")
         button = dlg.exec()
 
         if button == QMessageBox.Yes:
             # pop = remove at index
-            settings.projects.pop(project_index)
+            self.settings.projects.pop(project_index)
             # User can delete all projects,
             # make a new one if they deleted them all
-            if len(settings.projects) <= 0:
-                settings.projects.append(ProjectSettings())
-            settings.active_project = len(settings.projects) - 1
+            if len(self.settings.projects) <= 0:
+                self.settings.projects.append(ProjectSettings())
+            self.settings.active_project = len(self.settings.projects) - 1
             self.enum_projects_wait_for_update = True
 
             log_flag("debug_check_enum_projects",
-                "click_delete_project: Delete project, index is now " + str(settings.active_project), flags)
+                "click_delete_project: Delete project, index is now " + str(self.settings.active_project), flags)
             self.set_data()
 
     def click_add_project(self):
