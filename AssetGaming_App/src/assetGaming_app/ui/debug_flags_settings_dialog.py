@@ -11,7 +11,7 @@ from assetGaming_app.data.settings import ToolSettings, DebugFlagData
 from assetGaming_app.utils.log_if_bool import log
 from assetGaming_app.constants.debug_flags import f_main, f_project_settings, f_folders_from_dest, f_folders_from_source, \
     f_import_to_destination
-from assetGaming_app.constants.tool import icons_path, backgrounds_path
+from assetGaming_app.constants.tool import icons_path, backgrounds_path, app_icon_path
 from assetGaming_app.lib.settings_io import write_file
 
 
@@ -40,7 +40,7 @@ class DebugFlagsSettingsWindow(QDialog):
 
         # Window
         self.setWindowTitle("Debug flags settings")
-        self.setWindowIcon(QPixmap(Path(icons_path / "ag_icon_app.ico").as_posix()))
+        self.setWindowIcon(QPixmap(app_icon_path.as_posix()))
 
         # Root
         self.rootLayout = QVBoxLayout()
