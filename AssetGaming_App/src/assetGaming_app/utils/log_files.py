@@ -2,6 +2,7 @@
 import getpass
 import inspect
 import socket
+import sys
 from time import gmtime, strftime
 from pathlib import Path
 
@@ -24,7 +25,7 @@ def log_session(begin: bool) -> None:
     if begin:
         begin_additions: str = f"\nUSER: {getpass.getuser()} PCNAME: {socket.gethostname()}"
 
-        begin_additions += f"\nAsset Gaming App version: {version.__version__}"
+        begin_additions += f"\nAsset Gaming App version: {version.__version__} ({Path(sys.argv[0]).name})"
 
         active_project = settings_io.settings.projects[settings_io.settings.active_project]
         begin_additions += f"\n({active_project.project_name}) Source path is '{active_project.asset_path_source}'"
