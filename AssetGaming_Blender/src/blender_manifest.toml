@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "assetGaming_blender"
+version = "0.4.0"
+name = "Asset Gaming Blender"
+tagline = "Blender integration for Asset Gaming."
+maintainer = "Twinkle SunnySun <hellotwinklesunnysun@outlook.com>"
+type = "add-on"
+website = "https://docs.google.com/document/d/1VG7c7i8idj3KWV0YW6xIYqK0R1HKUB7Ko_1XPqmXKjg/"
+tags = ["Game Engine", "Pipeline"]
+blender_version_min = "5.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+platforms = ["windows-x64"]
+
+[permissions]
+files = "To write Asset Gaming App commands in Temp folder"

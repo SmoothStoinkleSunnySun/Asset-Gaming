@@ -1,23 +1,9 @@
-from assetGaming_blender.preferences import Preferences, prefs
-
-bl_info = {
-    "name" : "Asset Gaming Blender",
-    "author" : "Twinkle SunnySun",
-    "description" : "Blender integration for Asset Gaming.",
-    "blender" : (5, 2, 0),
-    "version" : (0, 4, 0),
-    "location" : "View3D > Object > Asset Gaming Export",
-    "warning": "",
-    "doc_url": r"https://docs.google.com/document/d/1VG7c7i8idj3KWV0YW6xIYqK0R1HKUB7Ko_1XPqmXKjg/",
-    "tracker_url": "",
-    "category" : "Object"
-}
-
-
 import bpy
+import addon_utils
+from .preferences import Preferences, prefs
+from .export_menu import ASSETGAMING_MT_export
+from .export_sort_import import ASSETGAMING_OT_export_sort_import
 
-from assetGaming_blender.export_menu import ASSETGAMING_MT_export
-from assetGaming_blender.export_sort_import import ASSETGAMING_OT_export_sort_import
 
 def register():
     bpy.utils.register_class(ASSETGAMING_OT_export_sort_import)
@@ -25,8 +11,13 @@ def register():
 
     # Add/remove buttons based on preferences
     if prefs().add_buttons:
-        print("registered buttons from init!!!!")
         export_menu.register()
+
+    # export_sort_import calls SuperDuperBatchExporter's bpy.ops.export_mesh.batch(),
+    # so it must be installed
+    is_enabled, is_loaded = addon_utils.check("SuperDuperBatchExporter")
+    if not is_enabled:
+        raise Exception("AssetGaming_Blender requires SuperDuperBatchExporter addon to do batch exporting!")
 
 def unregister():
     bpy.utils.unregister_class(ASSETGAMING_OT_export_sort_import)

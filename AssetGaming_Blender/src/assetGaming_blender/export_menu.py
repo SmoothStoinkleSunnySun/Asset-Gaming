@@ -20,11 +20,9 @@ class ASSETGAMING_MT_export(bpy.types.Operator):
         layout.separator()
 
 def register():
-    print("export menu added!!!!")
     bpy.types.OUTLINER_MT_collection.append(ASSETGAMING_MT_export.draw_menu)
     bpy.types.VIEW3D_MT_object.append(ASSETGAMING_MT_export.draw_menu)
 
 def unregister():
-    print("export menu removed!!!!")
     bpy.types.OUTLINER_MT_collection.remove(ASSETGAMING_MT_export.draw_menu)
     bpy.types.VIEW3D_MT_object.remove(ASSETGAMING_MT_export.draw_menu)

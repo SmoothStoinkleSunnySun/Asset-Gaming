@@ -1,12 +1,17 @@
 import bpy
 from bpy.props import BoolProperty
 
-from assetGaming_blender import export_menu
+from ..assetGaming_blender import export_menu
 
 
 class Preferences(bpy.types.AddonPreferences):
     """Addon preferences."""
-    bl_idname = __package__
+    # The preferences are stored at "bl_ext.repositoryName.assetGaming_blender",
+    # due to how this addon is structured to also include assetGaming_common.
+    #
+    # __package__ outputs "bl_ext.repositoryName.AssetGaming_Blender.assetGaming_blender"
+    # so ".assetGaming_blender" has to be removed from it.
+    bl_idname = __package__[:-len(".assetGaming_blender")]
 
     def add_buttons_toggle(self, context):
         if self.add_buttons:
@@ -26,4 +31,4 @@ class Preferences(bpy.types.AddonPreferences):
         col.prop(self, "add_buttons")
 
 def prefs():
-    return bpy.context.preferences.addons[__package__].preferences
+    return bpy.context.preferences.addons.get(Preferences.bl_idname).preferences
