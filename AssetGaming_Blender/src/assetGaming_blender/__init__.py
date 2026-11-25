@@ -1,8 +1,9 @@
 import bpy
-import addon_utils
+
 from .preferences import Preferences, prefs
 from .export_menu import ASSETGAMING_MT_export
 from .export_sort_import import ASSETGAMING_OT_export_sort_import
+from .utils.is_addon_enabled import is_addon_enabled
 
 
 def register():
@@ -15,8 +16,7 @@ def register():
 
     # export_sort_import calls SuperDuperBatchExporter's bpy.ops.export_mesh.batch(),
     # so it must be installed
-    is_enabled, is_loaded = addon_utils.check("SuperDuperBatchExporter")
-    if not is_enabled:
+    if not is_addon_enabled("SuperDuperBatchExporter"):
         raise Exception("AssetGaming_Blender requires SuperDuperBatchExporter addon to do batch exporting!")
 
 def unregister():
