@@ -17,4 +17,6 @@ class ASSETGAMING_OT_export_sort_import(bpy.types.Operator):
 
         write_command_for_app("--folders_source_import")
 
+        self.report({"INFO"}, "Asset Gaming Export: Exported!")
+
         return {"FINISHED"}
