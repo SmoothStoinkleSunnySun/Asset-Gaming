@@ -181,4 +181,5 @@ cython_debug/
 
 *.json
 
+*.idea/
 *version_file.txt
