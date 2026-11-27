@@ -378,13 +378,11 @@ class MainWindow(QWidget):
             log_flag("debug_check_enum_projects", "Skipped updating enum_projects", flags)
             return
 
-        current_index = self.enum_projects.currentIndex()
-
         log_flag("debug_check_enum_projects",f"select_project index: {str(settings_io.settings.active_project)}", flags)
 
-        if settings_io.settings.active_project is not current_index and current_index >= 0:
+        if settings_io.settings.active_project is not (current_index := self.enum_projects.currentIndex()) and current_index >= 0:
             self.enum_projects_wait_for_update = True
-            settings_io.settings.active_project = self.enum_projects.currentIndex()
+            settings_io.settings.active_project = current_index
             log_action(f"Changed project to '{settings_io.settings.projects[settings_io.settings.active_project].project_name}'")
             self.do_discover_assets()
             self.set_data()
