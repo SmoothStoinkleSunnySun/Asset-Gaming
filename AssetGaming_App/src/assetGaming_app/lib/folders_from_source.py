@@ -54,7 +54,7 @@ def folders_from_source(path_source: str) -> list[str]:
         else:
             log_flag("debug_substrings", f"File substrings are: {file_substrings}", flags)
 
-        # Find the 'publish' substring
+        # Find the "publish" substring
         # e.g. publish.txt
         index_publish: int = -1
         for index, s in enumerate(file_substrings):
