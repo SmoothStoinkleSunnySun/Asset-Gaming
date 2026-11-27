@@ -30,7 +30,7 @@ def import_file() -> ToolSettings:
 
     # If settings file hasn't been created, use default values.
     if Path(settings_path).exists():
-        with open(settings_path) as f:
+        with open(settings_path, "r", encoding="utf-8") as f:
             try:
                 file_txt = f.read()
 
@@ -45,7 +45,7 @@ def import_file() -> ToolSettings:
 
                     # Save copy of old file
                     # So that it does not get overwritten
-                    settings_path_broken = f"{settings_path[:-5]}_old"
+                    settings_path_broken: str = f"{settings_path[:-5]}_old"
                     while Path(settings_path_broken).exists():
                         settings_path_broken += "_old"
                     settings_path_broken += ".json"
