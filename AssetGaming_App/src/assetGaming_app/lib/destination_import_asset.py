@@ -23,7 +23,7 @@ def import_to_destination(asset_path: str):
     audio_file_extensions: list[str]
     # Load list of audio file extensions from disk
     try:
-        with open(Path(executable_path / constants_path / "audio_file_extensions.txt").as_posix()) as extensions:
+        with open(Path(executable_path / constants_path / "audio_file_extensions.txt").as_posix(), "r") as extensions:
             audio_file_extensions = extensions.readlines()
     except Exception:
         import traceback
