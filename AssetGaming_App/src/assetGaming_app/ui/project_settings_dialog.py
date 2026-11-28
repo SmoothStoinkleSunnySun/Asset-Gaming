@@ -8,14 +8,14 @@ from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEd
 
 from assetGaming_common.utils.clean_path import clean_path
 
-from assetGaming_app.lib import settings_io
+from assetGaming_app import version
 from assetGaming_app.utils.log_if_bool import log
 from assetGaming_app.ui.project_settings_delete_dialog import ProjectSettingsDeleteWindow
 from assetGaming_app.data.settings import ToolSettings, ProjectSettings, FlagGroups
 from assetGaming_app.constants.tool import backgrounds_path, app_icon_path
 from assetGaming_app.utils.lerp import inv_lerp, lerp
 from assetGaming_app.utils.log_debug_flag import log_flag
-from assetGaming_app.lib.settings_io import write_file, settings
+from assetGaming_app.lib.settings_io import write_file
 
 flags: FlagGroups = FlagGroups.ProjectSettings
 

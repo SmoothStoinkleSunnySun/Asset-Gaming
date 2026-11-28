@@ -8,7 +8,7 @@ from PySide6.QtGui import QPixmap, QAction, QIcon
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSpacerItem, QComboBox, QTreeWidget, QTreeWidgetItem, \
     QAbstractItemView, QPushButton, QApplication
 
-import assetGaming_app.version
+from assetGaming_app import version
 from assetGaming_app.constants.tool import app_name, backgrounds_path, icons_path, app_icon_path
 from assetGaming_app.data.exceptions import UnsetPath
 from assetGaming_app.data.settings import FlagGroups
@@ -96,7 +96,7 @@ class MainWindow(QWidget):
         layout.setAlignment(QtCore.Qt.AlignmentFlag.AlignLeft)
         self.root_layout.addLayout(layout)
 
-        lbl = QLabel(f"Version: {assetGaming_app.version.__version__}", self)
+        lbl = QLabel(f"Version: {version.__version__}", self)
         layout.addWidget(lbl)
 
         # Mr. Qt's spacer
