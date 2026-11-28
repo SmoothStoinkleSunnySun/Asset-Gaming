@@ -75,17 +75,30 @@ class ProjectSettingsWindow(QDialog):
         layout.setAlignment(QtCore.Qt.AlignmentFlag.AlignTop | QtCore.Qt.AlignmentFlag.AlignLeft)
         self.rootLayout.addLayout(layout)
 
+        # Version & project name
+        layout_version = QVBoxLayout()
+        layout_version.setAlignment(QtCore.Qt.AlignmentFlag.AlignRight)
+        layout.addLayout(layout_version)
+
+        # Version
+        lbl = QLabel(f"Version: {version.__version__}", self)
+        layout_version.addWidget(lbl)
+
+        layout_proj_name = QHBoxLayout()
+        layout_proj_name.setAlignment(QtCore.Qt.AlignmentFlag.AlignRight)
+        layout_version.addLayout(layout_proj_name)
+
         # Project name
         tooltip_txt = "<p style='white-space:pre'>To differentiate between projects, only used in the Asset Gaming app</i>"
 
         lbl = QLabel("Project name", self)
         lbl.setToolTip(tooltip_txt)
-        layout.addWidget(lbl)
+        layout_proj_name.addWidget(lbl)
         self.text_input_project_name = txt_input = QLineEdit(self)
         txt_input.setMinimumSize(270, 25)
         txt_input.textChanged.connect(self.text_input_project_name_changed)
         txt_input.setToolTip(tooltip_txt)
-        layout.addWidget(txt_input)
+        layout_proj_name.addWidget(txt_input)
 
         # Spacer
         spacer = QSpacerItem(5, 10, QtWidgets.QSizePolicy.Policy.Expanding)
@@ -132,6 +145,10 @@ class ProjectSettingsWindow(QDialog):
         layout = QVBoxLayout()
         layout.setAlignment(QtCore.Qt.AlignmentFlag.AlignTop)
         layout_middle.addLayout(layout)
+
+        # Spacer
+        spacer = QSpacerItem(0, 10, QtWidgets.QSizePolicy.Policy.Expanding)
+        layout.addItem(spacer)
 
         # Asset paths
         # Header
