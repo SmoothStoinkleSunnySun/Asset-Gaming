@@ -106,4 +106,24 @@ if __name__ == "__main__":
 
     copy_package(dist_path, dependencies_scripts)
 
+    # Make assetGaming_common import relative in dist/assetGaming_blender/export_sort_import.py
+    # Note: This is a quickfix implementation because there is only one (1) import that needs this.
+    script_path: Path = Path(".").resolve() / "dist/assetGaming_blender/export_sort_import.py"
+    script_path = script_path.replace(script_path.with_suffix(".txt"))
+
+    with open(script_path.as_posix(), "r+", encoding="utf-8") as script_file:
+        lines: list[str] = script_file.readlines()
+
+        for index, line in enumerate(lines):
+            if line.startswith("from assetGaming_common"):
+                lines[index] = lines[index].replace("from assetGaming_common", "from ..assetGaming_common")
+                break
+
+        script_file.seek(0)
+        script_file.writelines(lines)
+
+    script_path = script_path.rename(script_path.with_suffix(".py"))
+
+    print(f"\nMade import relative in '{script_path.as_posix()}'")
+
     print(f"\nFinished making distribution! Results are in '{dist_path.as_posix()}'")
