@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 
-from assetGaming_common.constants.command_folder import command_folder
+from ..constants.command_folder import command_folder
 
 
 def write_command_for_app(command: str):
