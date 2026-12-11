@@ -418,6 +418,11 @@ class ProjectSettingsWindow(QDialog):
         selected_path = clean_path(selected_path)
         log_flag("debug_btn_path_select", "path_select: le path is " + selected_path, flags)
 
+        # Don't use selected_path if empty,
+        # happens if user clicks "cancel" in the dialog
+        if selected_path == "":
+            return
+
         match source_path:
             case Paths.Source:
                 self.settings.projects[project_index].asset_path_source = clean_path(selected_path)
