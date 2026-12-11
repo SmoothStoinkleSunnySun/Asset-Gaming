@@ -395,7 +395,7 @@ class ProjectSettingsWindow(QDialog):
         # Figure out if there is a previously set path
         # If yes, open at that path
         # If no, open at .
-        previous_path = ""
+        previous_path: str = ""
         match source_path:
             case Paths.Source:
                 previous_path = self.settings.projects[project_index].asset_path_source
@@ -425,11 +425,11 @@ class ProjectSettingsWindow(QDialog):
 
         match source_path:
             case Paths.Source:
-                self.settings.projects[project_index].asset_path_source = clean_path(selected_path)
+                self.settings.projects[project_index].asset_path_source = selected_path
             case Paths.Destination:
-                self.settings.projects[project_index].asset_path_destination = clean_path(selected_path)
+                self.settings.projects[project_index].asset_path_destination = selected_path
             case Paths.Audio:
-                self.settings.projects[project_index].asset_path_audio = clean_path(selected_path)
+                self.settings.projects[project_index].asset_path_audio = selected_path
 
         self.set_data()
 
@@ -442,17 +442,17 @@ class ProjectSettingsWindow(QDialog):
 
         match path:
             case Paths.Source:
-                input_text = clean_path(self.text_input_path_source.text())
-                if input_text != selected_project.asset_path_source:
+                if (input_text := clean_path(self.text_input_path_source.text())) != selected_project.asset_path_source:
                     selected_project.asset_path_source = input_text
+
             case Paths.Destination:
-                input_text = clean_path(self.text_input_path_destination.text())
-                if input_text != selected_project.asset_path_destination:
+                if (input_text := clean_path(self.text_input_path_destination.text())) != selected_project.asset_path_destination:
                     selected_project.asset_path_destination = input_text
+
             case Paths.Audio:
-                input_text = clean_path(self.text_input_path_audio.text())
-                if input_text != selected_project.asset_path_audio:
+                if (input_text := clean_path(self.text_input_path_audio.text())) != selected_project.asset_path_audio:
                     selected_project.asset_path_audio = input_text
+
 
     def select_project(self):
         # Do not update if we're in the middle of adding a project to the enum
