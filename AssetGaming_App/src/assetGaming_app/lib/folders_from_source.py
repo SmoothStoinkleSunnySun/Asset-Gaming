@@ -20,7 +20,7 @@ def folders_from_source(path_source: str) -> list[str]:
         raise UnsetPath(error_message)
 
     # e.g. "C:/Users/USER/dummy project/source/pear"
-    dir_names = [d for d in Path(path_source).iterdir() if d.is_dir()]
+    dir_names: list[Path] = [d for d in Path(path_source).iterdir() if d.is_dir()]
     # e.g. "ag_apple_mdl_publish.fbx"
     file_names: list[str] = [d.name for d in Path(path_source).iterdir() if d.is_file()]
 
@@ -79,7 +79,7 @@ def folders_from_source(path_source: str) -> list[str]:
                     if index_publish > 1 and index is index_publish - 1:
                         add = False
 
-                # Remove right of publish
+                # Remove all substrings right of publish
                 if index > index_publish:
                     add = False
 
@@ -102,6 +102,7 @@ def folders_from_source(path_source: str) -> list[str]:
 
         # Make publish _archive folders
         publish_archive_path: Path = Path(f"{dir_path.as_posix()}/publish/_archive")
+
         # If folders are not present, make them
         if not publish_archive_path.exists():
             publish_archive_path.mkdir(parents=True)
@@ -118,12 +119,13 @@ def folders_from_source(path_source: str) -> list[str]:
 
         # Iterate over existing directories in Source
         for d in dir_names:
-
+            
+            # Find the asset folder we just made
             if not file_substrings[0] == d.name:
                 continue
 
-            # Look for publish folder in Source + /grass/
-            # We just made it, so it should exist.
+            # Look for publish folder in Source path + /grass/
+            # We just made it, so it should exist
             if not "publish" in str([d for d in Path(dir_path).iterdir() if d.is_dir()]).lower():
                 continue
 
