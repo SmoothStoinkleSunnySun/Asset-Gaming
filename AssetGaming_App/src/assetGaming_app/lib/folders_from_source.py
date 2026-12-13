@@ -121,7 +121,7 @@ def folders_from_source(path_source: str) -> list[str]:
         for d in dir_names:
             
             # Find the asset folder we just made
-            if not file_substrings[0] == d.name:
+            if not file_substrings[0].lower() == d.name.lower():
                 continue
 
             # Look for publish folder in Source path + /grass/
