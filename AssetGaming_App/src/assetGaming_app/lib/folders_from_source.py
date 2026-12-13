@@ -142,7 +142,7 @@ def folders_from_source(path_source: str) -> list[str]:
                 # Source + /branch/publish/_archive/
 
                 publish_archive_dir: Path = publish_path.parents[0] / "_archive/"
-                file_names_publish_archive = [d.name for d in Path(publish_archive_dir).iterdir() if d.is_file()]
+                file_names_publish_archive: list[str] = [d.name for d in Path(publish_archive_dir).iterdir() if d.is_file()]
 
                 version_num: int = 0
                 for archived_file_version in file_names_publish_archive:
