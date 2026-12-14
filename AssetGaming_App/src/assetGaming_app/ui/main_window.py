@@ -495,40 +495,59 @@ class MainWindow(QWidget):
         # Assets tree
         self.tree_assets.clear()
 
-        # Format list of assets into a dict
-        assets_items: dict = {}
+        # Format list of assets into a dict tree
+        assets_items: dict[str, dict | None] = {}
         for asset in self.assets:
-            node = assets_items
-            split = asset.split("/")
-            for index, level in enumerate(split):
-                if not level:
+            current: dict = assets_items
+            split: list[str] = asset.split("/")
+
+            this_item_path: str = ""
+
+            for split_index, level in enumerate(split):
+                # asset.split("/") creates an empty entry at index 0, so we skip it
+                if level == "":
                     continue
 
-                # If last child, add asset path (e.g. UI/juice/audio) to tuple
-                node = node.setdefault((level, asset if index == len(split) - 1 else ""), {})
+                this_item_path += f"/{level}"
+                if this_item_path not in current:
+                    current[this_item_path] = {}
+
+                current = current[this_item_path]
 
         # Format assets dict into the tree widget
-        def build_tree(data=None, parent: QTreeWidget | QTreeWidgetItem = None, selection: set[str] = None):
+        def build_tree(data: dict[str, dict | None] = None, parent: QTreeWidget | QTreeWidgetItem = None):
+
+            def expand_parents(item_parent: QTreeWidgetItem | None):
+                while item_parent is not None:
+                    item_parent.setExpanded(True)
+                    item_parent = item_parent.parent()
+
+            if parent is None or data is None:
+                return
+
+            # Iterate over entire dict
+            # All parent items get the same data as their childest asset
             for key, value in data.items():
-                item: QTreeWidgetItem = QTreeWidgetItem(parent)
+                item = QTreeWidgetItem(parent)
                 # Asset name e.g. audio
-                item.setText(0, key[0])
+                item.setText(0, key.split("/")[-1])
+                item.setExpanded(False)
                 # Asset path e.g. UI/juice/audio
-                item.setData(0, 1, key[1])
-                if key[1] in selection:
+                item.setData(0, 1, key)
+
+                if key in self.selected_assets:
                     item.setSelected(True)
+                    expand_parents(item.parent())
 
-                    # Expand parents
-                    item_parent: QTreeWidgetItem | None = item.parent()
-                    while item_parent is not None:
-                        item_parent.setExpanded(True)
-                        item_parent = item_parent.parent()
+                elif key in self.expanded_assets:
+                    item.setExpanded(True)
+                    expand_parents(item.parent())
 
-                # Continue for children
-                if isinstance(value, dict):
-                    build_tree(data=value, parent=item, selection=selection)
+                if value:
+                    # Continue for children
+                    build_tree(data=value, parent=item)
 
-        build_tree(data=assets_items, parent=self.tree_assets, selection=self.selected_assets)
+        build_tree(data=assets_items, parent=self.tree_assets)
 
         # Sort alphabetically
         self.tree_assets.sortItems(0, QtCore.Qt.AscendingOrder)
