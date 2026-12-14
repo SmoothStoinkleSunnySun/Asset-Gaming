@@ -6,7 +6,7 @@ from PySide6 import QtCore, QtWidgets, QtGui
 from PySide6.QtCore import QSize, QPoint, QTimer
 from PySide6.QtGui import QPixmap, QAction, QIcon
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSpacerItem, QComboBox, QTreeWidget, QTreeWidgetItem, \
-    QAbstractItemView, QPushButton, QApplication
+    QAbstractItemView, QPushButton, QApplication, QTreeWidgetItemIterator
 
 from assetGaming_app import version
 from assetGaming_app.constants.tool import app_name, backgrounds_path, icons_path, app_icon_path
@@ -55,6 +55,7 @@ flags: FlagGroups = FlagGroups.Main
 class MainWindow(QWidget):
     assets: set[str] = set()
     selected_assets: set[str] = set()
+    expanded_assets: set[str] = set()
 
     enum_projects_wait_for_update: bool = True
     listen_commands_timer: QTimer = QTimer()
@@ -453,7 +454,6 @@ class MainWindow(QWidget):
         self.btn_asset_import_source.setEnabled(len(self.tree_assets.selectedItems()) > 0)
 
     def do_discover_assets(self):
-
         # discover_assets() will be called twice unless this is True
         self.enum_projects_wait_for_update = True
         self.status_set_text("Discovering assets...", animate_dots=True)
@@ -474,8 +474,33 @@ class MainWindow(QWidget):
 
             self.selected_assets: set[str] = selected_assets_paths
 
-        self.assets = discover_assets()
+            expanded_assets_paths: set[str] = set()
+            # Use the count of slashes to determine if this is a child of an unexpanded item,
+            # if yes, don't record it as expanded
+            skipped_slashes: int = -1
+            iterator: QTreeWidgetItemIterator = QTreeWidgetItemIterator(self.tree_assets)
+            while asset := iterator.value():
+                if skipped_slashes > 1:
+                    # Skip this child of an unexpanded item
+                    if asset.data(0, 1).count("/") >= skipped_slashes:
+                        iterator += 1
+                        continue
+                    # This asset is not a child of an unexpanded item, reset skipped_slashes
+                    else:
+                        skipped_slashes = -1
 
+                if asset.isExpanded():
+                    expanded_assets_paths.add(asset.data(0, 1))
+                else:
+                    # Skip all child items, which may be expanded.
+                    # Child items are any assets with more slashes than this one.
+                    skipped_slashes = asset.data(0, 1).count("/") + 1
+
+                iterator += 1
+
+            self.expanded_assets: set[str] = expanded_assets_paths
+
+        self.assets = discover_assets()
 
         self.status_set_text("Asset discovery finished!", disappear=True)
 
