@@ -311,7 +311,7 @@ class MainWindow(QWidget):
         if disappear:
             call_me_after(self, lambda x="", s = self.lbl_status.text():
             self.lbl_status.setText(x if self.lbl_status.text() == s else self.lbl_status.text()),
-                          duration=timedelta(seconds=1.0))
+                          duration=timedelta(seconds=1.5))
 
         # Animate '...' at the end of status text.
         if animate_dots:
