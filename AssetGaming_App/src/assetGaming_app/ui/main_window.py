@@ -344,7 +344,7 @@ class MainWindow(QWidget):
             selected_project = settings_io.settings.projects[settings_io.settings.active_project]
             sorted_assets: list[str] = folders_from_source(selected_project.asset_path_source)
 
-            self.status_set_text("Folders created from files in Source!", disappear=True)
+            self.status_set_text("Folders created from files in Source!" if len(sorted_assets) > 0 else "No asset folders created from files in Source", disappear=True)
 
             # Only update if assets were actually sorted
             if len(sorted_assets) > 0:

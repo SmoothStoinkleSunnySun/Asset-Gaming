@@ -196,7 +196,7 @@ def folders_from_source(path_source: str) -> list[str]:
             break
 
     # Clean up duplicate entries
-    sorted_assets = list(dict.fromkeys(sorted_assets))
+    sorted_assets: list[str] = list(dict.fromkeys(sorted_assets))
 
-    log_flag("debug_folders_created", f"Created asset folders for {sorted_assets}", flags)
+    log_flag("debug_folders_created", f"Created asset folders for {sorted_assets}" if len(sorted_assets) > 0 else "No asset folders created.", flags)
     return sorted_assets
