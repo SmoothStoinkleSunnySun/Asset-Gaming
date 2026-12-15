@@ -61,6 +61,11 @@ def folders_from_source(path_source: str) -> list[str]:
             if "publish" in s.lower():
                 index_publish = index
                 break
+
+        # Skip if "publish" substring not found
+        if index_publish <= -1:
+            continue
+
         log_flag("debug_substrings", f"file_substrings was {file_substrings}", flags)
 
         # Clean up substrings list
