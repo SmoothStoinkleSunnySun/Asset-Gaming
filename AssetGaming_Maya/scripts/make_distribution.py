@@ -4,8 +4,8 @@ from modulefinder import ModuleFinder
 from pathlib import Path
 from shutil import copy, copytree, rmtree
 
-dist_path: Path = Path(Path(sys.argv[0]).parents[1] / "dist")
-src_path: Path = Path(Path(sys.argv[0]).parents[1] / "src")
+dist_path: Path = Path(Path(__file__).parents[1] / "dist")
+src_path: Path = Path(Path(__file__).parents[1] / "src")
 
 
 def discover_dependencies(script: Path, file_paths: set[Path] = None) -> set[Path]:
@@ -64,7 +64,7 @@ def copy_package(destination_folder: Path, dependencies: set[Path]):
         # Copy file
         copy(Path(dependency).as_posix(), script_dir_dist.as_posix())
 
-if __name__ == "__main__":
+def make_distribution():
     print("Making distribution...\n")
 
     # Clear old dist folder of files
@@ -77,7 +77,6 @@ if __name__ == "__main__":
 
     # Copy everything in /src to /dist
     copytree(src_path.as_posix(), dist_path.as_posix(), dirs_exist_ok=True)
-
 
     # Yoink imported scripts from assetGaming_common into dist
 
@@ -119,3 +118,6 @@ if __name__ == "__main__":
     copy_package(dist_path / "assetGaming_maya/scripts/", dependencies_scripts)
 
     print(f"\nFinished making distribution! Results are in '{dist_path.as_posix()}'")
+
+if __name__ == "__main__":
+    make_distribution()
