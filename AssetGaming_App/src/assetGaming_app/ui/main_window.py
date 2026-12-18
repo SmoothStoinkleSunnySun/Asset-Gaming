@@ -534,8 +534,7 @@ class MainWindow(QWidget):
                     continue
 
                 this_item_path += f"/{level}"
-                if this_item_path not in current:
-                    current[this_item_path] = {}
+                current.setdefault(this_item_path, {})
 
                 current = current[this_item_path]
 
