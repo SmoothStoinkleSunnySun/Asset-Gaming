@@ -82,14 +82,15 @@ def make_distribution():
 
     # Autoinstall script is separate from the modules installed into Maya,
     # thus it needs another assetGaming_common folder in its directory
-    autoinstall_script: Path = Path(src_path / "drag_this_into_maya.py")
-    dependencies_autoinstall: set[Path] = discover_dependencies(autoinstall_script)
+    autoinstall_local_script: Path = Path(src_path / "installation/local_drag_this_into_maya.py")
+    autoinstall_mod_script: Path = Path(src_path / "installation/mod_drag_this_into_maya.py")
+    dependencies_autoinstall: set[Path] = discover_dependencies(autoinstall_local_script) | discover_dependencies(autoinstall_mod_script)
 
-    print("\nautoinstall_script dependencies:")
+    print("\nautoinstall_local_script & mod dependencies:")
     for d in dependencies_autoinstall:
         print(f"    {d}")
 
-    copy_package(dist_path, dependencies_autoinstall)
+    copy_package(dist_path / "installation", dependencies_autoinstall)
 
     # Scripts
     scripts_path: Path = Path(src_path / "assetGaming_maya/scripts/assetGaming_maya")

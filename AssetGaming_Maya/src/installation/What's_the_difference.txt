@@ -1,0 +1,10 @@
+local_drag_this_into_maya.py
+
+Installs it by copying the files to the Maya installation.
+If in doubt, use this one.
+
+---------------------------------
+
+mod_drag_this_into_maya.py
+
+Installs it by telling Maya to use the files located in this folder.

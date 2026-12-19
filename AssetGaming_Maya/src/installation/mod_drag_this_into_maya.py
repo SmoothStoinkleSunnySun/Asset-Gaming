@@ -1,7 +1,7 @@
 """
 Install AssetGaming_Maya module and add a button in the current shelf for it.
 """
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 __author__ = "Twinkle SunnySun"
 
 from pathlib import Path
@@ -37,9 +37,10 @@ def onMayaDroppedPythonFile(*args):
         return
 
     # e.g. "C:\Users\USER\MayaModuleTest\AssetGaming_Maya"
-    drag_script_path: str = clean_path(Path(__file__).parent, True)
+    drag_script_path: str = clean_path(Path(__file__).parents[1], True)
 
     mod_name: str = r"AssetGaming_Maya"
+    # e.g. + AssetGaming_Maya 0.4.0 C:\Users\USER\AssetGaming_Maya_0.4.0\assetGaming_maya
     mod_txt: str = f"+ {mod_name} {__version__} {drag_script_path}\\assetGaming_maya"
     mod_file_path: Path = mod_dir_path / f"{mod_name}.mod"
 
@@ -63,7 +64,7 @@ def onMayaDroppedPythonFile(*args):
     # Add script as a button to the active shelf
     current_shelf = mel.eval("string $currentShelf = `tabLayout -query -selectTab $gShelfTopLevel`;")
     cmds.setParent(current_shelf)
-    cmds.shelfButton(command=f"def ag_export():\n   try:\n     import assetGaming_maya.export_sort_import as ag\n     ag.export_sort_import()\n   except ModuleNotFoundError:\n      cmds.error(\"{mod_name}: Module not installed. Please reinstall AssetGaming_Maya!\")\n\nag_export()\n",
+    cmds.shelfButton(command=f"__version__ = \"{__version__}\"\n__author__ = \"{__author__}\"\n\ndef ag_export():\n   try:\n     import assetGaming_maya.export_sort_import as ag\n     ag.export_sort_import()\n   except ModuleNotFoundError:\n      cmds.error(\"{mod_name}: Module not installed. Please reinstall AssetGaming_Maya!\")\n\nag_export()\n",
                      ann="Batch export, then in Asset Gaming: Sort from Source and import.",
                      label="AssetGaming Export",
                      image="ag_icon_maya.png",
