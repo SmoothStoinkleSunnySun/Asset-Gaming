@@ -1,3 +1,4 @@
+import traceback
 from pathlib import Path
 
 from PySide6 import QtCore, QtGui
@@ -8,7 +9,8 @@ from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QCheckB
 from PySide6.QtWidgets import QSizePolicy
 
 from assetGaming_app.data.settings import ToolSettings, DebugFlagData
-from assetGaming_app.utils.log_if_bool import log
+from assetGaming_app.utils.logging.log_exception import log_exception
+from assetGaming_app.utils.logging.log_if_bool import log
 from assetGaming_app.constants.debug_flags import f_main, f_project_settings, f_folders_from_dest, f_folders_from_source, \
     f_import_to_destination
 from assetGaming_app.constants.tool import icons_path, backgrounds_path, app_icon_path
@@ -102,7 +104,7 @@ class DebugFlagsSettingsWindow(QDialog):
                     spacer = QSpacerItem(300, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
                     layout_loop.addItem(spacer)
                 except KeyError:
-                    log(True, f"KeyError on flag \"{f}\"")
+                    log_exception(traceback.format_exc())
                     continue
 
         layout_top = QHBoxLayout()

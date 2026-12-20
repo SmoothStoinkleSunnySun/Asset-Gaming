@@ -7,8 +7,8 @@ from assetGaming_app.cli import commands as cli_commands
 from assetGaming_app.ui import main_window
 from assetGaming_app.ui.cl import commands as ui_commands
 from assetGaming_app.ui.main_window import main_window_ref
-from assetGaming_app.utils.log_debug_flag import log_flag
-from assetGaming_app.utils.log_files import log_action
+from assetGaming_app.utils.logging.log_debug_flag import log_flag
+from assetGaming_app.utils.logging.log_files import log_action
 
 flags: FlagGroups = FlagGroups.Main
 

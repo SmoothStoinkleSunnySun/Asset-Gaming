@@ -1,9 +1,11 @@
 import inspect
+import traceback
 
 from assetGaming_app.data.settings import FlagGroups
 from assetGaming_app.lib import settings_io
-from assetGaming_app.utils.log_if_bool import log
-from assetGaming_app.utils.log_files import log_debug
+from assetGaming_app.utils.logging.log_exception import log_exception
+from assetGaming_app.utils.logging.log_if_bool import log
+from assetGaming_app.utils.logging.log_files import log_debug
 
 
 def log_flag(flag: str, print_string: str, flag_group: FlagGroups) -> None:
@@ -19,4 +21,4 @@ def log_flag(flag: str, print_string: str, flag_group: FlagGroups) -> None:
         if flags_dict[flag]:
             log_debug(print_string, flag, filename)
     except KeyError:
-        log(True, f"KeyError on '{flag}'")
+        log_exception(traceback.format_exc())

@@ -9,12 +9,12 @@ from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEd
 from assetGaming_common.utils.clean_path import clean_path
 
 from assetGaming_app import version
-from assetGaming_app.utils.log_if_bool import log
+from assetGaming_app.utils.logging.log_if_bool import log
 from assetGaming_app.ui.project_settings_delete_dialog import ProjectSettingsDeleteWindow
 from assetGaming_app.data.settings import ToolSettings, ProjectSettings, FlagGroups
 from assetGaming_app.constants.tool import backgrounds_path, app_icon_path
 from assetGaming_app.utils.lerp import inv_lerp, lerp
-from assetGaming_app.utils.log_debug_flag import log_flag
+from assetGaming_app.utils.logging.log_debug_flag import log_flag
 from assetGaming_app.lib.settings_io import write_file
 
 flags: FlagGroups = FlagGroups.ProjectSettings
@@ -480,47 +480,39 @@ class ProjectSettingsWindow(QDialog):
         self.settings.projects[self.settings.active_project].project_name = self.text_input_project_name.text()
 
     def set_data(self):
-        try:
-            self.text_input_project_name_wait_for_update = True
-            self.enum_projects_wait_for_update = True
-            self.checkboxes_wait_for_update = True
-            self.wait_for_update = True
+        self.text_input_project_name_wait_for_update = True
+        self.enum_projects_wait_for_update = True
+        self.checkboxes_wait_for_update = True
+        self.wait_for_update = True
 
-            project_index = self.settings.active_project
-            selected_project = self.settings.projects[project_index]
+        project_index = self.settings.active_project
+        selected_project = self.settings.projects[project_index]
 
-            self.setWindowTitle(selected_project.project_name + " project settings")
+        self.setWindowTitle(selected_project.project_name + " project settings")
 
-            project_names = list()
-            for index in enumerate(self.settings.projects):
-                project_names.append(self.settings.projects[index[0]].project_name)
+        project_names = list()
+        for index in enumerate(self.settings.projects):
+            project_names.append(self.settings.projects[index[0]].project_name)
 
-            self.enum_projects.clear()
-            self.enum_projects.addItems(project_names)
-            self.enum_projects.setCurrentIndex(project_index)
-            log_flag("debug_check_enum_projects", "set_data enum_projects index: " + str(project_index), flags)
-            self.enum_projects_wait_for_update = False
+        self.enum_projects.clear()
+        self.enum_projects.addItems(project_names)
+        self.enum_projects.setCurrentIndex(project_index)
+        log_flag("debug_check_enum_projects", "set_data enum_projects index: " + str(project_index), flags)
+        self.enum_projects_wait_for_update = False
 
-            self.text_input_project_name.setText(selected_project.project_name)
-            self.text_input_project_name_wait_for_update = False
+        self.text_input_project_name.setText(selected_project.project_name)
+        self.text_input_project_name_wait_for_update = False
 
-            self.text_input_path_source.setText(selected_project.asset_path_source)
-            self.text_input_path_destination.setText(selected_project.asset_path_destination)
-            self.text_input_path_audio.setText(selected_project.asset_path_audio)
+        self.text_input_path_source.setText(selected_project.asset_path_source)
+        self.text_input_path_destination.setText(selected_project.asset_path_destination)
+        self.text_input_path_audio.setText(selected_project.asset_path_audio)
 
-            self.text_input_path_audio.setEnabled(selected_project.separate_audio_files)
-            self.btn_audio_path.setEnabled(selected_project.separate_audio_files)
-            self.check_separateAudio.setChecked(selected_project.separate_audio_files)
+        self.text_input_path_audio.setEnabled(selected_project.separate_audio_files)
+        self.btn_audio_path.setEnabled(selected_project.separate_audio_files)
+        self.check_separateAudio.setChecked(selected_project.separate_audio_files)
 
-            self.check_ignore_prefix.setChecked(selected_project.folders_from_source_ignore_prefix)
-            self.check_ignore_stage.setChecked(selected_project.folders_from_source_ignore_stage)
+        self.check_ignore_prefix.setChecked(selected_project.folders_from_source_ignore_prefix)
+        self.check_ignore_stage.setChecked(selected_project.folders_from_source_ignore_stage)
 
-            self.checkboxes_wait_for_update = False
-            self.wait_for_update = False
-
-        except Exception:
-            import traceback
-            import logging
-
-            print("Failed to set data")
-            logging.error(traceback.format_exc())
+        self.checkboxes_wait_for_update = False
+        self.wait_for_update = False

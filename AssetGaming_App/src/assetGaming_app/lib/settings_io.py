@@ -1,15 +1,16 @@
 import warnings
 import jsonpickle
+import traceback
 from shutil import copy
 from pathlib import Path
 
 from assetGaming_app import version
 from assetGaming_app.utils.clean_attributes import clean_attributes
-from assetGaming_app.utils.log_if_bool import log
+from assetGaming_app.utils.logging.log_if_bool import log
 from assetGaming_app.data.settings import ToolSettings, ProjectSettings_deleted_attributes, DebugFlags, \
     DebugFlags_deleted_attributes
 from assetGaming_app.constants.tool import settings_file_name, renamed_types, executable_path
-
+from assetGaming_app.utils.logging.log_exception import log_exception
 
 # True when "settings" is a new file,
 # instead of one loaded from disk from a previous session.
@@ -42,9 +43,8 @@ def import_file() -> ToolSettings:
                         file_txt = file_txt.replace(t, renamed_types[t])
 
                 if settings_dirty:
-
-                    # Save copy of old file
-                    # So that it does not get overwritten
+                    # Save copy of old file.
+                    # So that it does not get overwritten.
                     settings_path_broken: str = f"{settings_path[:-5]}_old"
                     while Path(settings_path_broken).exists():
                         settings_path_broken += "_old"
@@ -59,15 +59,12 @@ def import_file() -> ToolSettings:
                 global new_file
                 new_file = False
 
+                if not isinstance(data, ToolSettings):
+                    raise TypeError("Data loaded as incorrect type!")
+
             except Exception:
-                import traceback
-                import logging
-
-                log(debug_settings_load, "Failed to load settings")
-                logging.error(traceback.format_exc())
-
-                # Save copy of broken file
-                # So that it does not get overwritten
+                # Save copy of broken file.
+                # So that it does not get overwritten.
                 settings_path_broken = f"{settings_path[:-5]}_broken"
                 while Path(settings_path_broken).exists():
                     settings_path_broken += "_broken"
@@ -75,8 +72,14 @@ def import_file() -> ToolSettings:
 
                 copy(settings_path, settings_path_broken)
 
-                log(debug_settings_load, f"Saved broken file as \"{settings_path_broken}\"")
-                log(debug_settings_load, data.projects[0].project_name)
+                # Create new settings file
+                data = ToolSettings()
+
+                # Logs
+                if debug_settings_load:
+                    log_exception([f"\nFailed to load settings\n{traceback.format_exc()}",
+                              f"Saved broken file as '{settings_path_broken}'",
+                                   data.projects[0].project_name])
 
     # Set version
     data.script_version = version.__version__

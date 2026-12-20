@@ -5,8 +5,9 @@ from PySide6.QtCore import QSharedMemory
 from assetGaming_app.ui.cl.parse_commands import process_args as ui_process_args
 from assetGaming_app.ui.main_window import main_window_ref, app
 from assetGaming_app.utils.listen_for_commands import listen_for_commands
-from assetGaming_app.utils.log_files import log_session
-from assetGaming_app.utils.log_if_bool import log
+from assetGaming_app.utils.logging.log_files import log_session
+from assetGaming_app.utils.logging.log_if_bool import log
+from assetGaming_app.utils.logging.log_exception import exec_hook
 
 
 class MemoryCondition:
@@ -35,6 +36,8 @@ class MemoryCondition:
 
 
 if __name__ == "__main__":
+    sys.excepthook = exec_hook
+
     with MemoryCondition() as condition:
         if condition:
             try:

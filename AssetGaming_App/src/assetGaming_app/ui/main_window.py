@@ -1,4 +1,5 @@
 import copy
+import traceback
 from datetime import timedelta
 from pathlib import Path
 
@@ -28,9 +29,10 @@ from assetGaming_common.utils.clean_path import clean_path
 from assetGaming_app.utils.delayed_task import call_me_after
 from assetGaming_app.utils.find_tree_item_children import find_children
 from assetGaming_app.utils.lerp import lerp, inv_lerp
-from assetGaming_app.utils.log_if_bool import log
-from assetGaming_app.utils.log_debug_flag import log_flag
-from assetGaming_app.utils.log_files import log_action
+from assetGaming_app.utils.logging.log_exception import log_exception
+from assetGaming_app.utils.logging.log_if_bool import log
+from assetGaming_app.utils.logging.log_debug_flag import log_flag
+from assetGaming_app.utils.logging.log_files import log_action
 
 
 def reset_window(window: QWidget):
@@ -357,6 +359,8 @@ class MainWindow(QWidget):
 
         except UnsetPath as e:
             self.status_set_text(f"Failed! {e}")
+            log_exception(traceback.format_exc())
+
 
     def click_folders_from_dest(self):
         self.status_set_text("Creating folders from Destination...", animate_dots=True)
@@ -368,6 +372,7 @@ class MainWindow(QWidget):
 
         except UnsetPath as e:
             self.status_set_text(f"Failed! {e}")
+            log_exception(traceback.format_exc())
 
         self.do_discover_assets()
         self.set_data()
@@ -426,6 +431,7 @@ class MainWindow(QWidget):
 
         except UnsetPath as e:
             self.status_set_text(f"Failed! {e}")
+            log_exception(traceback.format_exc())
 
     def click_edit_proj_settings(self):
         dlg = ProjectSettingsWindow(copy.deepcopy(settings_io.settings), copy.deepcopy(settings_io.settings))

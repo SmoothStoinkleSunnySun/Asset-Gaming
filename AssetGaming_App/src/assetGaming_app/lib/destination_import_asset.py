@@ -1,3 +1,4 @@
+import traceback
 from pathlib import Path
 from shutil import copy
 
@@ -5,8 +6,9 @@ from assetGaming_app.constants.tool import executable_path, constants_path
 from assetGaming_app.data.exceptions import UnsetPath
 from assetGaming_app.data.settings import FlagGroups
 from assetGaming_app.lib import settings_io
-from assetGaming_app.utils.log_debug_flag import log_flag
-from assetGaming_app.utils.log_files import log_action
+from assetGaming_app.utils.logging.log_debug_flag import log_flag
+from assetGaming_app.utils.logging.log_exception import log_exception
+from assetGaming_app.utils.logging.log_files import log_action
 from assetGaming_app.utils.replace_case_insensitive import replace_no_case
 
 flags: FlagGroups = FlagGroups.ImportToDestination
@@ -25,12 +27,9 @@ def import_to_destination(asset_path: str):
     try:
         with open(Path(executable_path / constants_path / "audio_file_extensions.txt").as_posix(), "r") as extensions:
             audio_file_extensions = extensions.readlines()
-    except Exception:
-        import traceback
-        import logging
-
+    except OSError:
         log_flag("debug_paths_audio", "Failed to open audio_file_extensions.txt", flags)
-        logging.error(traceback.format_exc())
+        log_exception(traceback.format_exc())
 
     # Check that paths are set to something
     if selected_project.asset_path_source in ("Unset path", ""):

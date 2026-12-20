@@ -1,9 +1,11 @@
+import traceback
 from pathlib import Path
 
 from assetGaming_app.data.settings import ProjectSettings, FlagGroups
 from assetGaming_app.lib import settings_io
-from assetGaming_app.utils.log_debug_flag import log_flag
-from assetGaming_app.utils.log_if_bool import log
+from assetGaming_app.utils.logging.log_debug_flag import log_flag
+from assetGaming_app.utils.logging.log_exception import log_exception
+from assetGaming_app.utils.logging.log_if_bool import log
 from assetGaming_app.utils.replace_case_insensitive import replace_no_case
 
 
@@ -44,6 +46,6 @@ def discover_assets() -> set[str]:
                 for a in assets:
                     print(a)
     except KeyError:
-        log(True, f"KeyError on '{flag}'")
+        log_exception(traceback.format_exc())
 
     return assets

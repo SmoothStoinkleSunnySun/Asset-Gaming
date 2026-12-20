@@ -10,7 +10,7 @@ from assetGaming_app import version
 from assetGaming_app.constants.tool import executable_path
 from assetGaming_app.data.settings import ProjectSettings
 from assetGaming_app.lib import settings_io
-from assetGaming_app.utils.log_if_bool import log
+from assetGaming_app.utils.logging.log_if_bool import log
 
 
 def log_session(begin: bool) -> None:
@@ -91,13 +91,5 @@ def write_log(log_file_name: str, log_txt: str) -> None:
 
     log_path = log_path / f"{log_file_name}.log"
 
-    try:
-        # a = append mode
-        with open(log_path, "a", encoding="utf-8") as log_file:
-            log_file.write(log_txt)
-
-    except Exception:
-        import traceback
-        import logging
-
-        logging.error(traceback.format_exc())
+    with open(log_path, "a", encoding="utf-8") as log_file:
+        log_file.write(log_txt)

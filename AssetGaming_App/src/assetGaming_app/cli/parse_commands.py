@@ -5,8 +5,8 @@ from assetGaming_app.lib import settings_io
 from assetGaming_app.lib.destination_import_asset import import_to_destination
 from assetGaming_app.lib.folders_from_destination import folders_from_dest
 from assetGaming_app.lib.folders_from_source import folders_from_source
-from assetGaming_app.utils.log_debug_flag import log_flag
-from assetGaming_app.utils.log_files import log_action
+from assetGaming_app.utils.logging.log_debug_flag import log_flag
+from assetGaming_app.utils.logging.log_files import log_action
 
 flags: FlagGroups = FlagGroups.Main
 
